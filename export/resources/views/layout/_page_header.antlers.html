@@ -17,7 +17,12 @@
         {{ /if }}
         {{ if hero_type == "hero" }}
             {{ partial:components/buttons :buttons='buttons' class="z-10" }}
-            <img src="{{ hero_image }}" class="absolute inset-0 w-full h-full object-cover z-0"/>
+            {{ if hero_image }}
+                {{# background image: the tag adds these classes itself, named here for the critical CSS #}}
+                <div class="absolute inset-0 z-0">
+                    {{ picture :image="hero_image" :widths="[640, 960, 1280, 1680, 1920, 2400]" sizes="100vw" cover="true" class="object-cover w-full h-full object-(--focal-point)" lazy="false" preload="true" }}
+                </div>
+            {{ /if }}
             <div class="absolute inset-0 bg-white/70 mix-blend-plus-lighten"></div>
         {{ /if }}
     </div>

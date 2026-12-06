@@ -1,5 +1,10 @@
 # Changelog
 
+## Avoca (2026-12-07)
+
+### What's changed
+- The page header's Hero image is responsive. It sent the original upload to every visitor; it now goes through Peak Tools' picture tag, so each screen downloads a size that suits it, up to 2400px wide, and it follows the image's focal point.
+
 ## Avoca (2026-11-27)
 
 ### What's new
