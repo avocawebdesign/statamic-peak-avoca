@@ -250,8 +250,8 @@ class StarterKitPostInstall
     }
 
     /**
-     * The company running the project, from the folders in public/agencies. Its logo stands in on the control
-     * panel, form emails and the site header until the client's arrives, and signs the prototype. AGENCY in
+     * The company running the project, from the folders in public/agencies. Its logo stands in on form emails
+     * and the site header until the client's arrives, and signs the prototype. The control panel keeps Statamic's. AGENCY in
      * .env changes it later; AVOCA_AGENCY answers for a script.
      */
     protected function setAgency(): void

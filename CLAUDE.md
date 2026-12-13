@@ -239,10 +239,11 @@ This is Avoca's fork of studio1902/statamic-peak. `upstream` is the Peak remote;
 
 - `AGENCY` in `.env` names the company running the project: a folder in `public/agencies` holding its
   `agency.json` (name and link) and logos: `logo.svg`, `logo-dark.svg` and `logo.png` for email. The install
-  asks for it (`setAgency()`, or `AVOCA_AGENCY` for a script). Its logo stands in on the control panel
-  (`config/statamic/cp.php`), in form emails (copied to the images container as `form-mail-logo.png`, the Configuration
+  asks for it (`setAgency()`, or `AVOCA_AGENCY` for a script). Its logo stands in
+  on form emails (copied to the images container as `form-mail-logo.png`, the Configuration
   global's Form mail logo) and in the site header
-  (`components/_logo`) until the client's arrives, and signs the prototype. Peak's logo is gone from the kit;
+  (`components/_logo`) until the client's arrives, and signs the prototype. The control panel keeps Statamic's own
+  logo (`config/statamic/cp.php`). Peak's logo is gone from the kit;
   keep it out after an upstream merge. Honest Design has a placeholder logo until its own arrives.
 - `prototype/` is an empty discovery prototype: version 1 as content only, `data.js`, `pages.js` and `version.json`.
   Avoca Tools (v0.1.22 on) serves it at `/prototype`, on for local and staging unless `PROTOTYPE_ENABLED` says

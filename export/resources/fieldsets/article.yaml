@@ -18,8 +18,7 @@ fields:
         - anchor
         - horizontalrule
         - lede
-        - bts_styles
-        - bts_attributes
+        - brand
         - bts_hidden
       reading_time: true
       allow_source: true
@@ -31,9 +30,6 @@ fields:
       always_save: false
       remove_empty_nodes: trim
       smart_typography: true
-      bts_styles:
-        - lede
-        - brand
       collapse: true
       sets:
         content:

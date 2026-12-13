@@ -171,18 +171,18 @@ return [
 
     'custom_cms_name' => env('STATAMIC_CUSTOM_CMS_NAME', 'Statamic'),
 
-    // The agency's logo (config/agency.php) unless one is set here.
+    // Statamic's own logo, unless one is set here. The agency's logo is for the site and form emails, not the control panel.
     'custom_logo_url' => [
-        'nav' => env('STATAMIC_CUSTOM_LOGO_NAV_URL', '/agencies/'.env('AGENCY', 'avoca').'/logo.svg'),
-        'outside' => env('STATAMIC_CUSTOM_LOGO_OUTSIDE_URL', '/agencies/'.env('AGENCY', 'avoca').'/logo.svg'),
+        'nav' => env('STATAMIC_CUSTOM_LOGO_NAV_URL', null),
+        'outside' => env('STATAMIC_CUSTOM_LOGO_OUTSIDE_URL', null),
     ],
 
     'custom_dark_logo_url' => [
-        'nav' => env('STATAMIC_CUSTOM_DARK_LOGO_NAV_URL', '/agencies/'.env('AGENCY', 'avoca').'/logo-dark.svg'),
-        'outside' => env('STATAMIC_CUSTOM_DARK_LOGO_OUTSIDE_URL', '/agencies/'.env('AGENCY', 'avoca').'/logo-dark.svg'),
+        'nav' => env('STATAMIC_CUSTOM_DARK_LOGO_NAV_URL', null),
+        'outside' => env('STATAMIC_CUSTOM_DARK_LOGO_OUTSIDE_URL', null),
     ],
 
-    'custom_logo_text' => env('APP_NAME', 'Statamic'),
+    'custom_logo_text' => env('STATAMIC_CUSTOM_LOGO_TEXT', null),
 
     'custom_favicon_url' => env('STATAMIC_CUSTOM_FAVICON_URL', null),
 
