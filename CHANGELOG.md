@@ -5,6 +5,11 @@
 ### What's changed
 - The page header's Hero image is responsive. It sent the original upload to every visitor; it now goes through Peak Tools' picture tag, so each screen downloads a size that suits it, up to 2400px wide, and it follows the image's focal point.
 
+### What's fixed
+- Forms keep working when Precognition updates. `laravel-precognition-alpine` 2.1.1 imports axios but doesn't install it, so a site that updated to it built without an error and then showed no form fields. `axios` is now in `package.json`.
+- A visitor can send a form twice without reloading. A Turnstile token works once, so the widget now resets when a submission has used it.
+- The npm advisories in `package-lock.json` are cleared, with Vite 8.4.1 and Puppeteer 25.19.0.
+
 ## Avoca (2026-11-27)
 
 ### What's new

@@ -2,7 +2,7 @@
     @name Form
     @desc The form component. Peak's (v22.6.1) with Avoca's changes: critical-forms.css, forms.js and the captcha's
           script for pages with a form; the captcha, whose token is seeded in x-data because Precognition only submits
-          the keys a form starts with; required markers and errors in --form-error, which each colour scheme sets; a
+          the keys a form starts with, and which resets once a token is used; required markers and errors in --form-error, which each colour scheme sets; a
           consent field's label for screen readers only, as its statement is the inline label; and the button reads
           strings.form_send ("Send message"), as without Forms Pro Statamic's form_button_label is always "Submit".
           A form's Thank-you page (form settings, After submission) comes back as the redirect Peak Tools' form
@@ -20,7 +20,13 @@
 
     {{ form:create :in="form_handle" :class="class" js="alpine:form" attr:x-ref="form" x-data='@{"_redirect": null, "captcha-response": "" }' :redirect="redirect" }}
         {{# Use Laravel Precognition for live validation and submission. #}}
-        <div x-data="formHandler()" class="flex flex-col gap-8" x-cloak>
+        {{# A Turnstile token works once, so get a new one when a submission has used it. Failed field validation hasn't. #}}
+        <div
+            x-data="formHandler()"
+            x-init="$watch('form.processing', processing => processing || (form.hasErrors && !form.errors.captcha) || window.turnstile?.reset($root.querySelector('.cf-turnstile')))"
+            class="flex flex-col gap-8"
+            x-cloak
+        >
             {{# Error notifications. #}}
             <template x-if="form.hasErrors && submitted">
                 {{ partial:components/notification type="error" }}

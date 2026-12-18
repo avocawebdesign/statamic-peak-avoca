@@ -17,6 +17,7 @@
         "@alpinejs/focus": "^3.17.4",
         "@alpinejs/persist": "^3.17.4",
         "alpinejs": "^3.17.4",
+        "axios": "^1.22.0",
         "laravel-precognition-alpine": "^2.0.0",
         "puppeteer": "^25.11.0"
     },
